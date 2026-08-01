@@ -28,7 +28,7 @@ function ProtectedApp() {
 
   return (
     <div className="min-h-screen bg-bg flex">
-      <Navbar isOpen={navOpen} onToggle={() => setNavOpen(o => !o)} />
+      <Navbar isOpen={navOpen} onToggle={() => setNavOpen(o => !o)} onClose={() => setNavOpen(false)} />
       <main
         className={`flex-1 p-4 md:p-8 min-h-screen transition-all duration-200 ${navOpen ? 'md:ml-56' : ''}`}
       >
