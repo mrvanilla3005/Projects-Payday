@@ -44,7 +44,7 @@ function Cell({ value, type = 'text', step, onSave, fmt, colorFn }) {
   const shown = fmt ? fmt(value) : (value != null && value !== '' ? String(value) : null)
   const col   = colorFn ? colorFn(value) : 'text-white'
   return (
-    <div onClick={start} className={`px-2 py-1 min-h-[28px] rounded cursor-text hover:bg-white/5 text-sm whitespace-nowrap ${col}`}>
+    <div onClick={start} className={`px-2 py-1 min-h-[28px] rounded cursor-text hover:bg-white/5 text-sm truncate ${col}`}>
       {shown ?? <span className="text-white/15 text-xs select-none">—</span>}
     </div>
   )
@@ -90,7 +90,7 @@ function NakupKuponyTable({ items, onSave, onDelete }) {
                 <Cell value={n.datumDodani} type="date" onSave={v => onSave(n.id, { datumDodani: v })} fmt={fmtDate} />
               </td>
               <td className="px-2 py-0.5 text-right">
-                <button onClick={() => onDelete(n.id)} className="opacity-0 group-hover:opacity-100 text-muted hover:text-danger transition-all p-1">
+                <button onClick={() => onDelete(n.id)} className="text-muted hover:text-danger transition-all p-1 sm:opacity-0 sm:group-hover:opacity-100">
                   <Trash2 size={11} />
                 </button>
               </td>
@@ -205,7 +205,7 @@ function PoukazDayGroup({ datum, typ, items, isOpen, onToggle, onSave, onDelete,
                 className={`text-xs px-1.5 py-0.5 rounded border font-mono transition-all shrink-0 ${
                   k.system
                     ? 'border-accent/40 text-accent bg-accent/5'
-                    : 'opacity-0 group-hover:opacity-40 border-border/40 text-muted'
+                    : 'opacity-40 sm:opacity-0 sm:group-hover:opacity-40 border-border/40 text-muted'
                 }`}
                 title="Přidáno přes systém"
               >
@@ -213,12 +213,12 @@ function PoukazDayGroup({ datum, typ, items, isOpen, onToggle, onSave, onDelete,
               </button>
               <button
                 onClick={() => onSave(k.id, { nefunguje: !k.nefunguje })}
-                className="opacity-0 group-hover:opacity-100 text-xs text-muted hover:text-white transition-all px-1.5 py-0.5 rounded border border-border/40 hover:border-white/20"
+                className="text-xs text-muted hover:text-white transition-all px-1.5 py-0.5 rounded border border-border/40 hover:border-white/20 sm:opacity-0 sm:group-hover:opacity-100"
                 title={k.nefunguje ? 'Označit jako funkční' : 'Označit jako nefunguje'}
               >
                 {k.nefunguje ? '✓' : '✗'}
               </button>
-              <button onClick={() => onDelete(k.id)} className="opacity-0 group-hover:opacity-100 text-muted hover:text-danger transition-all p-1">
+              <button onClick={() => onDelete(k.id)} className="text-muted hover:text-danger transition-all p-1 sm:opacity-0 sm:group-hover:opacity-100">
                 <Trash2 size={11} />
               </button>
             </div>

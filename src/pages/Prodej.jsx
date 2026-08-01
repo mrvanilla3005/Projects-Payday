@@ -79,7 +79,7 @@ function Cell({ value, type = 'text', step, onSave, fmt, colorFn, readOnly }) {
   return (
     <div
       onClick={start}
-      className={`px-2 py-1 min-h-[28px] rounded text-sm whitespace-nowrap ${col} ${readOnly ? 'cursor-default' : 'cursor-text hover:bg-white/5'}`}
+      className={`px-2 py-1 min-h-[28px] rounded text-sm truncate ${col} ${readOnly ? 'cursor-default' : 'cursor-text hover:bg-white/5'}`}
     >
       {shown ?? <span className="text-white/15 text-xs select-none">—</span>}
     </div>
@@ -166,7 +166,7 @@ function ZasobyTable({ kategorie, items, onUpdate, onDelete, onAdd }) {
                 <Cell value={r.poznamka} onSave={v => onUpdate(r.id, { poznamka: v ?? '' })} />
               </td>
               <td className="px-2 py-0.5 text-right">
-                <button onClick={() => onDelete(r.id)} className="opacity-0 group-hover:opacity-100 text-muted hover:text-danger transition-all p-1">
+                <button onClick={() => onDelete(r.id)} className="sm:opacity-0 sm:group-hover:opacity-100 text-muted hover:text-danger transition-all p-1">
                   <Trash2 size={12} />
                 </button>
               </td>
@@ -289,7 +289,7 @@ function IPhonyZasobyTable({ items, onUpdate, onDelete, onAdd, onTransfer }) {
                 <Cell value={r.cenaProdej} type="number" step="1" onSave={v => onUpdate(r.id, { cenaProdej: v })} fmt={fmtCZK} />
               </td>
               <td className="px-2 py-0.5 text-right">
-                <button onClick={() => onDelete(r.id)} className="opacity-0 group-hover:opacity-100 text-muted hover:text-danger transition-all p-1">
+                <button onClick={() => onDelete(r.id)} className="sm:opacity-0 sm:group-hover:opacity-100 text-muted hover:text-danger transition-all p-1">
                   <Trash2 size={12} />
                 </button>
               </td>
@@ -326,7 +326,7 @@ function SelectCell({ value, options, suffix = '', onSave }) {
   return (
     <div
       onClick={() => setOn(true)}
-      className="px-2 py-1 min-h-[28px] rounded cursor-pointer hover:bg-white/5 text-sm text-white whitespace-nowrap"
+      className="px-2 py-1 min-h-[28px] rounded cursor-pointer hover:bg-white/5 text-sm text-white truncate"
     >
       {value != null ? `${value}${suffix}` : <span className="text-white/15 text-xs select-none">–</span>}
     </div>
@@ -427,12 +427,12 @@ function IPhonyProdejeTable({ items, onUpdate, onUpdateBatch, onDelete, onAdd, o
                       <SelectCell value={r.prodejce} options={['Tomáš']} onSave={v => onUpdate(r.id, { prodejce: v })} />
                     </td>
                     <td className="px-1 py-0.5 text-right">
-                      <button onClick={() => onDuplicate(r)} className="opacity-0 group-hover:opacity-100 text-muted hover:text-accent transition-all p-1" title="Duplikovat">
+                      <button onClick={() => onDuplicate(r)} className="sm:opacity-0 sm:group-hover:opacity-100 text-muted hover:text-accent transition-all p-1" title="Duplikovat">
                         <Copy size={12} />
                       </button>
                     </td>
                     <td className="px-2 py-0.5 text-right">
-                      <button onClick={() => onDelete(r.id)} className="opacity-0 group-hover:opacity-100 text-muted hover:text-danger transition-all p-1" title="Smazat">
+                      <button onClick={() => onDelete(r.id)} className="sm:opacity-0 sm:group-hover:opacity-100 text-muted hover:text-danger transition-all p-1" title="Smazat">
                         <Trash2 size={12} />
                       </button>
                     </td>
@@ -549,7 +549,7 @@ function ProdejeTable({ items, onUpdate, onUpdateBatch, onDelete, onAdd }) {
                       <SelectCell value={r.prodejce} options={['Tomáš']} onSave={v => onUpdate(r.id, { prodejce: v })} />
                     </td>
                     <td className="px-2 py-0.5 text-right">
-                      <button onClick={() => onDelete(r.id)} className="opacity-0 group-hover:opacity-100 text-muted hover:text-danger transition-all p-1">
+                      <button onClick={() => onDelete(r.id)} className="sm:opacity-0 sm:group-hover:opacity-100 text-muted hover:text-danger transition-all p-1">
                         <Trash2 size={12} />
                       </button>
                     </td>

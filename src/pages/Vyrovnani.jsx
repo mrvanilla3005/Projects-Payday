@@ -51,7 +51,7 @@ function Cell({ value, type = 'text', step, onSave, fmt, colorFn, suggestions })
   return (
     <div
       onClick={start}
-      className={`px-2 py-1 min-h-[28px] rounded cursor-text hover:bg-white/5 text-sm whitespace-nowrap ${col}`}
+      className={`px-2 py-1 min-h-[28px] rounded cursor-text hover:bg-white/5 text-sm truncate ${col}`}
     >
       {shown ?? <span className="text-white/15 text-xs select-none">—</span>}
     </div>
@@ -124,7 +124,7 @@ function MonthGroup({ mesic, rok, records, isOpen, onToggle, onSave, onDelete, o
     <div className="rounded-lg border border-border overflow-hidden">
       <div
         onClick={onToggle}
-        className="group/header w-full flex items-center gap-2.5 px-4 py-3 hover:bg-white/5 transition-colors cursor-pointer bg-surface"
+        className="group/header w-full flex items-center flex-wrap gap-y-1 gap-x-2.5 px-4 py-3 hover:bg-white/5 transition-colors cursor-pointer bg-surface"
       >
         <span className="text-muted shrink-0">
           {isOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
@@ -186,7 +186,7 @@ function MonthGroup({ mesic, rok, records, isOpen, onToggle, onSave, onDelete, o
                       <td className="px-2 py-0.5 text-right">
                         <button
                           onClick={() => onDelete(r.id)}
-                          className="opacity-0 group-hover:opacity-100 text-muted hover:text-danger transition-all p-1"
+                          className="text-muted hover:text-danger transition-all p-1 sm:opacity-0 sm:group-hover:opacity-100"
                         >
                           <Trash2 size={12} />
                         </button>
@@ -425,7 +425,7 @@ export default function Vyrovnani() {
         </div>
       ) : (
         <div className="rounded-xl border border-yellow-400/30 bg-yellow-400/[0.05] px-5 py-4 space-y-3">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center flex-wrap justify-between gap-2">
             <div className="flex items-center gap-3">
               <span className="w-2.5 h-2.5 rounded-full bg-yellow-400 shrink-0" />
               <span className="text-yellow-400 text-sm font-semibold">Čeká na vyrovnání</span>
@@ -543,7 +543,7 @@ export default function Vyrovnani() {
       {/* HODINY */}
       {tab === 'hodiny' && (
         <div className="space-y-4">
-          <div className="flex items-center justify-end gap-2">
+          <div className="flex items-center flex-wrap justify-end gap-2">
             <select
               value={filterRok}
               onChange={e => setFilterRok(e.target.value)}
@@ -664,7 +664,7 @@ export default function Vyrovnani() {
                           <Cell value={r.difference} type="number" step="1" onSave={v => save(r.id, 'difference', v)} fmt={fmtCZK2} colorFn={colDiff2} />
                         </td>
                         <td className="px-2 py-2 text-right">
-                          <button onClick={() => del(r.id)} className="opacity-0 group-hover:opacity-100 text-muted hover:text-danger transition-all p-1">
+                          <button onClick={() => del(r.id)} className="text-muted hover:text-danger transition-all p-1 sm:opacity-0 sm:group-hover:opacity-100">
                             <Trash2 size={12} />
                           </button>
                         </td>
