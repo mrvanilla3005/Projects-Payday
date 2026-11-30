@@ -265,7 +265,7 @@ function IPhonyZasobyTable({ items, onUpdate, onDelete, onAdd, onTransfer }) {
                 <Cell value={r.kusu} type="number" step="1" onSave={v => onUpdate(r.id, { kusu: v })} fmt={fmtNum} />
               </td>
               <td className="px-1 py-0.5 min-w-[65px]">
-                <SelectCell value={r.typ} options={['16', '17']} onSave={v => onUpdate(r.id, { typ: v })} />
+                <SelectCell value={r.typ} options={['16', '17', '18']} onSave={v => onUpdate(r.id, { typ: v })} />
               </td>
               <td className="px-1 py-0.5 min-w-[110px]">
                 <SelectCell
@@ -397,7 +397,7 @@ function IPhonyProdejeTable({ items, onUpdate, onUpdateBatch, onDelete, onAdd, o
                       <Cell value={r.kusu} type="number" step="1" onSave={v => onUpdate(r.id, { kusu: v })} fmt={fmtNum} />
                     </td>
                     <td className="px-1 py-0.5 min-w-[65px]">
-                      <SelectCell value={r.typ} options={['16', '17']} onSave={v => onUpdate(r.id, { typ: v })} />
+                      <SelectCell value={r.typ} options={['16', '17', '18']} onSave={v => onUpdate(r.id, { typ: v })} />
                     </td>
                     <td className="px-1 py-0.5 min-w-[110px]">
                       <SelectCell
