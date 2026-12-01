@@ -699,7 +699,7 @@ export default function Prodej() {
         <div className="card">
           <p className="text-xs text-muted uppercase tracking-wider mb-1">Provize iPhone</p>
           <p className="text-2xl font-bold font-mono text-accent">{formatCZK(provizeIphone)}</p>
-          <p className="text-xs text-muted mt-0.5">16→10 % · 17→5 %</p>
+          <p className="text-xs text-muted mt-0.5">16→10 % · 17→5 % · 18→5 %</p>
           <p className="text-xs text-muted mt-1.5 pt-1.5 border-t border-border/30">
             Prodej celkem <span className="font-mono text-white/80 font-semibold ml-1">{formatCZK(trzbaIphone)}</span>
           </p>
