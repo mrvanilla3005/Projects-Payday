@@ -678,7 +678,8 @@ export default function Prodej() {
   }
   const calcProvize = (list, sazbaFn) => {
     const scale = dayScale(list)
-    return list.reduce((s, r) => s + Math.round((r.kusu || 0) * (r.cena || 0) * (scale[r.datum || ''] ?? 1) * sazbaFn(r)), 0)
+    // zaokrouhluje se až součet, ne každý řádek (jinak vznikají koruny navíc)
+    return Math.round(list.reduce((s, r) => s + (r.kusu || 0) * (r.cena || 0) * (scale[r.datum || ''] ?? 1) * sazbaFn(r), 0))
   }
 
   const provizeIphone = calcProvize(iPhoneProdeje, r => ['17', '18'].includes(r.typ) ? 0.05 : 0.10)

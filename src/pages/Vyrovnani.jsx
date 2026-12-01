@@ -396,11 +396,11 @@ export default function Vyrovnani() {
     })
   )
 
-  const nevyrProvize = nevyrProdeje.reduce((s, p) => {
+  const nevyrProvize = Math.round(nevyrProdeje.reduce((s, p) => {
     const sazba = p.kategorie === 'iphone' ? (['17', '18'].includes(p.typ) ? 0.05 : 0.10) : PROVIZE_SAZBY.elektronika
     const scale = nevyrDayScale[`${p.datum || ''}__${p.kategorie || ''}`] ?? 1
-    return s + Math.round((p.kusu || 0) * (p.cena || 0) * scale * sazba)
-  }, 0)
+    return s + (p.kusu || 0) * (p.cena || 0) * scale * sazba
+  }, 0))
   const nevyrProdejeCelkem = Object.values(_dkGroups).reduce((total, items) => {
     const skutecna = items.find(p => p.celkova_cena != null)?.celkova_cena ?? null
     return total + (skutecna ?? items.reduce((s, p) => s + (p.kusu || 0) * (p.cena || 0), 0))
