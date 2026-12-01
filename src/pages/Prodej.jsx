@@ -184,7 +184,7 @@ function IPhonyZasobyTable({ items, onUpdate, onDelete, onAdd, onTransfer }) {
   const fmtNum = v => v != null ? String(v) : null
   const [selectedIds, setSelectedIds] = useState(new Set())
 
-  const TYP_ORD   = { '16': 0, '17': 1 }
+  const TYP_ORD   = { '16': 0, '17': 1, '18': 2 }
   const MODEL_ORD = { null: 0, undefined: 0, '': 0, klasický: 0, Pro: 1, 'Pro Max': 2 }
   const sorted    = [...items].sort((a, b) =>
     (TYP_ORD[a.typ] ?? 99) - (TYP_ORD[b.typ] ?? 99) ||
@@ -670,7 +670,7 @@ export default function Prodej() {
     list.reduce((s, r) => s + Math.round((r.kusu || 0) * (r.cena || 0) * sazba), 0)
 
   const provizeIphone = iPhoneProdeje.reduce((s, r) => {
-    const sazba = r.typ === '17' ? 0.05 : 0.10
+    const sazba = ['17', '18'].includes(r.typ) ? 0.05 : 0.10
     return s + Math.round((r.kusu || 0) * (r.cena || 0) * sazba)
   }, 0)
   const provizeElek   = calcProvize(elekProdeje,   PROVIZE_SAZBY.elektronika)
