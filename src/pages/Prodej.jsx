@@ -666,14 +666,23 @@ export default function Prodej() {
   const iPhoneZasoby  = zasoby.filter(z => z.kategorie === 'iphone')
   const elekZasoby    = zasoby.filter(z => z.kategorie === 'elektronika')
 
-  const calcProvize = (list, sazba) =>
-    list.reduce((s, r) => s + Math.round((r.kusu || 0) * (r.cena || 0) * sazba), 0)
+  // Provize se počítá z ceny po slevě: sleva (celková cena dne) platí na celý balík prodeje daného dne
+  const dayScale = list => {
+    const byDay = {}
+    list.forEach(r => { (byDay[r.datum || ''] ??= []).push(r) })
+    return Object.fromEntries(Object.entries(byDay).map(([d, items]) => {
+      const teor = items.reduce((s, r) => s + (r.kusu || 0) * (r.cena || 0), 0)
+      const celk = items.find(r => r.celkova_cena != null)?.celkova_cena ?? null
+      return [d, celk != null && teor > 0 ? celk / teor : 1]
+    }))
+  }
+  const calcProvize = (list, sazbaFn) => {
+    const scale = dayScale(list)
+    return list.reduce((s, r) => s + Math.round((r.kusu || 0) * (r.cena || 0) * (scale[r.datum || ''] ?? 1) * sazbaFn(r)), 0)
+  }
 
-  const provizeIphone = iPhoneProdeje.reduce((s, r) => {
-    const sazba = ['17', '18'].includes(r.typ) ? 0.05 : 0.10
-    return s + Math.round((r.kusu || 0) * (r.cena || 0) * sazba)
-  }, 0)
-  const provizeElek   = calcProvize(elekProdeje,   PROVIZE_SAZBY.elektronika)
+  const provizeIphone = calcProvize(iPhoneProdeje, r => ['17', '18'].includes(r.typ) ? 0.05 : 0.10)
+  const provizeElek   = calcProvize(elekProdeje,   () => PROVIZE_SAZBY.elektronika)
 
   const dispIphone = iPhoneZasoby.reduce((s, z) => s + (z.kusu || 0), 0)
   const dispElek   = elekZasoby.reduce((s, z) => s + (z.kusu || 0), 0)
