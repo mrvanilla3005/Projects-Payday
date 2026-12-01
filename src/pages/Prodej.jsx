@@ -340,7 +340,7 @@ function IPhonyProdejeTable({ items, onUpdate, onUpdateBatch, onDelete, onAdd, o
   const fmtNum  = v => v != null ? String(v) : null
 
   // Seskupit dle datum, sestupně; uvnitř dne řadit typ → model → velikost
-  const TYP_ORD   = { '16': 0, '17': 1 }
+  const TYP_ORD   = { '16': 0, '17': 1, '18': 2 }
   const MODEL_ORD = { null: 0, undefined: 0, '': 0, klasický: 0, Pro: 1, 'Pro Max': 2 }
   const sortRow   = (a, b) =>
     (TYP_ORD[a.typ] ?? 99) - (TYP_ORD[b.typ] ?? 99) ||
@@ -389,7 +389,7 @@ function IPhonyProdejeTable({ items, onUpdate, onUpdateBatch, onDelete, onAdd, o
             return (
               <Fragment key={datum}>
                 {dayItems.map(r => (
-                  <tr key={r.id} className="border-b border-border/10 hover:bg-white/[0.025] group">
+                  <tr key={r.id} className={`border-b border-border/10 group ${r.amazon ? 'bg-amber-400/10 hover:bg-amber-400/15 shadow-[inset_3px_0_0_#f59e0b]' : 'hover:bg-white/[0.025]'}`}>
                     <td className="px-1 py-0.5 pl-8 min-w-[110px]">
                       <Cell value={r.datum} type="date" onSave={v => onUpdate(r.id, { datum: v })} fmt={fmtDate} />
                     </td>
@@ -426,7 +426,14 @@ function IPhonyProdejeTable({ items, onUpdate, onUpdateBatch, onDelete, onAdd, o
                     <td className="px-1 py-0.5 min-w-[100px]">
                       <SelectCell value={r.prodejce} options={['Tomáš']} onSave={v => onUpdate(r.id, { prodejce: v })} />
                     </td>
-                    <td className="px-1 py-0.5 text-right">
+                    <td className="px-1 py-0.5 text-right whitespace-nowrap">
+                      <button
+                        onClick={() => onUpdate(r.id, { amazon: !r.amazon })}
+                        className={`text-[10px] font-semibold px-1.5 py-0.5 rounded border mr-1 transition-all ${r.amazon ? 'text-amber-400 border-amber-400/60 bg-amber-400/10' : 'sm:opacity-0 sm:group-hover:opacity-100 text-muted border-border/40 hover:text-amber-400 hover:border-amber-400/60'}`}
+                        title={r.amazon ? 'Nakoupeno z Amazonu (kliknutím zrušit)' : 'Označit jako nakoupeno z Amazonu'}
+                      >
+                        Amazon
+                      </button>
                       <button onClick={() => onDuplicate(r)} className="sm:opacity-0 sm:group-hover:opacity-100 text-muted hover:text-accent transition-all p-1" title="Duplikovat">
                         <Copy size={12} />
                       </button>
